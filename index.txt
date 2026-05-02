@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трансформации, переходы и анимации в CSS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            transform: translateY(-20px);
+            opacity: 0;
+            animation: fadeInDown 1s forwards;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 1s 0.5s forwards;
+        }
+        
+        .week-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeIn 1s 1s forwards;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .card:nth-child(1) {
+            animation: fadeInUp 1s 1.2s forwards;
+        }
+        
+        .card:nth-child(2) {
+            animation: fadeInUp 1s 1.4s forwards;
+        }
+        
+        .card:nth-child(3) {
+            animation: fadeInUp 1s 1.6s forwards;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #fdbb2d;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #fdbb2d;
+            transition: width 0.3s ease;
+        }
+        
+        .card:hover h2::after {
+            width: 100%;
+        }
+        
+        ul {
+            list-style-type: none;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #fdbb2d;
+        }
+        
+        .demo-section {
+            margin: 50px 0;
+            text-align: center;
+        }
+        
+        .demo-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 1s 1.8s forwards;
+        }
+        
+        .demo-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .demo-box {
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.5s ease;
+        }
+        
+        .scale:hover {
+            transform: scale(1.2);
+        }
+        
+        .rotate:hover {
+            transform: rotate(180deg);
+        }
+        
+        .translate:hover {
+            transform: translate(20px, -20px);
+        }
+        
+        .skew:hover {
+            transform: skew(10deg, 5deg);
+        }
+        
+        .button-demo {
+            margin-top: 30px;
+        }
+        
+        .animated-button {
+            background: linear-gradient(45deg, #fdbb2d, #b21f1f);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .animated-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #b21f1f, #fdbb2d);
+        }
+        
+        .animated-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .animated-button:hover::before {
+            left: 100%;
+        }
+        
+        .pseudo-demo {
+            margin: 50px 0;
+            text-align: center;
+        }
+        
+        .pseudo-element {
+            width: 200px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 0 auto;
+            border-radius: 10px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .pseudo-element::before {
+            content: '::before';
+            position: absolute;
+            top: -30px;
+            left: 10px;
+            background: #1a2a6c;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        
+        .pseudo-element::after {
+            content: '::after';
+            position: absolute;
+            bottom: -30px;
+            right: 10px;
+            background: #b21f1f;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            animation: fadeIn 1s 2s forwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .demo-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Трансформации, переходы и анимации</h1>
+            <div class="subtitle">Неделя 9: Создание динамичных и привлекательных интерфейсов</div>
+            <div class="week-info">Изучаем CSS-свойства для создания плавных анимаций и эффектов</div>
+        </header>
+        
+        <div class="content">
+            <div class="card">
+                <h2>Лекция</h2>
+                <ul>
+                    <li><strong>Плавные переходы:</strong> свойство transition (property, duration, timing-function)</li>
+                    <li><strong>Простые трансформации:</strong> transform (scale, rotate, translate)</li>
+                    <li><strong>Псевдоэлементы:</strong> ::before и ::after для декоративных элементов</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>Практика</h2>
+                <ul>
+                    <li>Добавление плавных hover-эффектов к кнопкам и карточкам</li>
+                    <li>Создание анимированной кнопки "Связаться со мной"</li>
+                    <li>Работа с псевдоэлементами для создания визуальных эффектов</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>Домашнее задание</h2>
+                <ul>
+                    <li>"Приукрасить" портфолио плавными анимациями и эффектами</li>
+                    <li>Применить изученные свойства на практике</li>
+                    <li>Создать интерактивные элементы с помощью CSS</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2 class="demo-title">Демонстрация трансформаций</h2>
+            <div class="demo-container">
+                <div class="demo-box scale">Scale</div>
+                <div class="demo-box rotate">Rotate</div>
+                <div class="demo-box translate">Translate</div>
+                <div class="demo-box skew">Skew</div>
+            </div>
+            
+            <div class="button-demo">
+                <button class="animated-button">Связаться со мной</button>
+            </div>
+        </div>
+        
+        <div class="pseudo-demo">
+            <h2 class="demo-title">Псевдоэлементы ::before и ::after</h2>
+            <div class="pseudo-element">
+                Элемент с псевдоэлементами
+            </div>
+        </div>
+        
+        <footer>
+            <p>Трансформации, переходы и анимации делают веб-интерфейсы живыми и привлекательными!</p>
+        </footer>
+    </div>
+</body>
+</html>
